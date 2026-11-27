@@ -259,3 +259,27 @@ details p{margin:12px 0;font-size:16px}
   .legal-actions .button{width:100%}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* ---- Enlace a la autodeclaración (js/declaracion.js) ---- */
+.floating-declaracion{position:fixed;z-index:40;bottom:21px;left:24px;background:#b45309;color:white;display:flex;align-items:center;gap:10px;min-height:52px;padding:11px 20px;border-radius:28px;box-shadow:0 4px 18px #5a2a0a40;font-size:14px;font-weight:bold;animation:fd-latido 2.6s ease-in-out infinite}
+.floating-declaracion:hover{background:#9a4608}
+.floating-declaracion.cerrado{background:#6b7280;box-shadow:0 4px 14px #1118272e;animation:none}
+.floating-declaracion .icon{animation:fd-mueve 2.6s ease-in-out infinite}
+.floating-declaracion.cerrado .icon{animation:none}
+@keyframes fd-latido{
+  0%{transform:scale(1);box-shadow:0 4px 18px #5a2a0a40,0 0 0 0 #b4530980}
+  50%{transform:scale(1.05);box-shadow:0 6px 22px #5a2a0a55,0 0 0 12px #b4530900}
+  100%{transform:scale(1);box-shadow:0 4px 18px #5a2a0a40,0 0 0 0 #b4530900}
+}
+@keyframes fd-mueve{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.footer-grid a.js-declaracion.cerrado{opacity:.75}
+.aviso-fondo{position:fixed;inset:0;z-index:60;background:#0a1a0f99;display:grid;place-items:center;padding:16px}
+.aviso-fondo[hidden]{display:none}
+.aviso-caja{background:white;color:#23301f;border-radius:14px;padding:28px 26px;max-width:440px;width:100%;box-shadow:0 12px 40px #00000040}
+.aviso-caja h2{font-size:1.35rem;line-height:1.25;margin:0 0 12px;color:#23663b}
+.aviso-caja p{font-size:16px;line-height:1.55;margin:0 0 22px}
+.aviso-acciones{display:flex;flex-direction:column;gap:10px}
+@media(max-width:600px){
+  .floating-declaracion{left:auto;right:14px;bottom:76px;padding:11px 15px;font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){.floating-declaracion,.floating-declaracion .icon{animation:none!important}}
